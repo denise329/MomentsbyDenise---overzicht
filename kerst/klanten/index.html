@@ -214,7 +214,7 @@ body{font:18px/1.55 'Cormorant Garamond',Georgia,serif;color:var(--ink);backgrou
 </section>
 
 <script>
-window.KAART = {"titel": "Een kerstkaart van Moments by Denise", "standaardNaam": "jou", "aanhef": "Lieve", "tekstJe": "Dankjewel voor je vertrouwen dit jaar. Wat was het fijn om jouw mooie momenten vast te mogen leggen! Ik wens je warme, gezellige feestdagen en een prachtig 2027 vol nieuwe momenten om nooit te vergeten.", "tekstJullie": "Dankjewel voor jullie vertrouwen dit jaar. Wat was het fijn om jullie mooie momenten vast te mogen leggen! Ik wens jullie warme, gezellige feestdagen en een prachtig 2027 vol nieuwe momenten om nooit te vergeten.", "groet": "Liefs,", "afzender": "Denise", "merk": "MOMENTS BY DENISE", "liedje": "wewish", "lampkleuren": ["#ffd27a", "#fff1c4", "#f5b8bd", "#ffe19a"], "mensen": {"voorbeeld": {"naam": "Familie Voorbeeld", "meervoud": true, "foto": "fotos/voorbeeld.svg", "fotoTekst": "Herfst 2026"}}, "basis": "https://denise329.github.io/MomentsbyDenise---overzicht/kerst/klanten/"};
+window.KAART = {"titel": "Een kerstkaart van Moments by Denise", "standaardNaam": "jou", "aanhef": "Lieve", "tekstJe": "Dankjewel voor je vertrouwen dit jaar. Wat was het fijn om jouw mooie momenten vast te mogen leggen! Ik wens je warme, gezellige feestdagen en een prachtig 2027 vol nieuwe momenten om nooit te vergeten.", "tekstJullie": "Dankjewel voor jullie vertrouwen dit jaar. Wat was het fijn om jullie mooie momenten vast te mogen leggen! Ik wens jullie warme, gezellige feestdagen en een prachtig 2027 vol nieuwe momenten om nooit te vergeten.", "groet": "Liefs,", "afzender": "Denise", "merk": "MOMENTS BY DENISE", "liedje": "wewish", "lampkleuren": ["#ffd27a", "#fff1c4", "#f5b8bd", "#ffe19a"], "mensen": {"voorbeeld": {"naam": "Familie Voorbeeld", "meervoud": true, "foto": "fotos/voorbeeld.svg", "fotoTekst": "Herfst 2026"}}, "basis": "https://denise329.github.io/MomentsbyDenise---overzicht/kerst/klanten/", "mensenUrl": "mensen.json"};
 </script>
 <script>
 {
@@ -388,6 +388,13 @@ $('mBekijk').addEventListener('click', () => { const s = slugify($('mNaam').valu
 
 addEventListener('hashchange', () => { opnieuw(); vul(); });
 vul();
+// altijd de nieuwste teksten ophalen (omzeilt een oude versie in het geheugen van de browser)
+if (C.mensenUrl) {
+  fetch(C.mensenUrl + '?t=' + Date.now(), {cache:'no-store'})
+    .then(r => r.ok ? r.json() : null)
+    .then(m => { if (m && typeof m === 'object') { C.mensen = Object.assign({}, C.mensen, m); vul(); } })
+    .catch(()=>{});
+}
 }
 </script>
 </body>
