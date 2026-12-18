@@ -33,5 +33,12 @@
   "naam": "Gerdi en Nico",
   "meervoud": true,
   "tekst": "Bedankt voor jullie vertrouwen! Wat was het leuk om jullie gezellige team op de foto te mogen zetten. Ik wens jullie hele fijne feestdagen en een gezond, gelukkig en succesvol 2027, met een agenda vol fijne klanten!"
+ },
+ "franklin": {
+  "naam": "vriend",
+  "envelop": "Voor Franklin",
+  "meervoud": false,
+  "tekst": "Dankjewel voor het afgelopen jaar: voor alle opdrachten, al je hulp en de duwtjes in het diepe. Ik hou heel veel van jou en wil je laten weten hoe dankbaar ik ben. Voor jou, maar ook voor alles wat je zakelijk voor me hebt gedaan.\nIk hou van jou.",
+  "aanhef": "Lieve lieve"
  }
 }
