@@ -231,11 +231,11 @@ function lees(){
   return {slug, naam, meer,
     aanhef: (e.aanhef || C.aanhef) + ' ' + naam + ',',
     tekst: e.tekst || (meer ? C.tekstJullie : C.tekstJe),
-    extra: e.extra || '', foto: e.foto || '', fotoTekst: e.fotoTekst || ''};
+    extra: e.extra || '', foto: e.foto || '', fotoTekst: e.fotoTekst || '', envelop: e.envelop || ('Voor ' + naam)};
 }
 function vul(){
   const d = lees();
-  $('addr').textContent = 'Voor ' + d.naam;
+  $('addr').textContent = d.envelop;
   $('aanhef').textContent = d.aanhef;
   $('tekst').textContent = d.tekst + (d.extra ? ' ' + d.extra : '');
   $('groet').textContent = C.groet;

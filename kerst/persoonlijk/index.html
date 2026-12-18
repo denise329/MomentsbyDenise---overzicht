@@ -212,7 +212,7 @@ body{font:18px/1.55 'Cormorant Garamond',Georgia,serif;color:var(--ink);backgrou
 </section>
 
 <script>
-window.KAART = {"titel": "Een kerstkaart van Denise", "standaardNaam": "jou", "aanhef": "Lieve", "tekstJe": "Wat ben ik blij dat jij in mijn leven bent. Dit jaar zat vol grote stappen voor mij, en het betekent zoveel dat jij erbij was. Ik wens je hele fijne kerstdagen vol warmte, gezelligheid en lekker eten, en een gezond en liefdevol 2027!", "tekstJullie": "Wat ben ik blij dat jullie in mijn leven zijn. Dit jaar zat vol grote stappen voor mij, en het betekent zoveel dat jullie erbij waren. Ik wens jullie hele fijne kerstdagen vol warmte, gezelligheid en lekker eten, en een gezond en liefdevol 2027!", "groet": "Liefs,", "afzender": "Denise", "merk": "", "liedje": "wewish", "lampkleuren": ["#ffd27a", "#ff9e5e", "#fff1c4", "#ffbf6b"], "mensen": {}, "basis": "https://denise329.github.io/MomentsbyDenise---overzicht/kerst/persoonlijk/"};
+window.KAART = {"titel": "Een kerstkaart van Denise", "standaardNaam": "jou", "aanhef": "Lieve", "tekstJe": "Wat ben ik blij dat jij in mijn leven bent. Dit jaar zat vol grote stappen voor mij, en het betekent zoveel dat jij erbij was. Ik wens je hele fijne kerstdagen vol warmte, gezelligheid en lekker eten, en een gezond en liefdevol 2027!", "tekstJullie": "Wat ben ik blij dat jullie in mijn leven zijn. Dit jaar zat vol grote stappen voor mij, en het betekent zoveel dat jullie erbij waren. Ik wens jullie hele fijne kerstdagen vol warmte, gezelligheid en lekker eten, en een gezond en liefdevol 2027!", "groet": "Liefs,", "afzender": "Denise", "merk": "", "liedje": "wewish", "lampkleuren": ["#ffd27a", "#ff9e5e", "#fff1c4", "#ffbf6b"], "mensen": {"neven-en-nichten": {"naam": "neven en nichten", "envelop": "Voor mijn neven en nichten", "meervoud": true, "tekst": "Ik wil jullie hele fijne kerstdagen en een gelukkig, gezond en liefdevol 2027 wensen."}}, "basis": "https://denise329.github.io/MomentsbyDenise---overzicht/kerst/persoonlijk/"};
 </script>
 <script>
 {
@@ -231,11 +231,11 @@ function lees(){
   return {slug, naam, meer,
     aanhef: (e.aanhef || C.aanhef) + ' ' + naam + ',',
     tekst: e.tekst || (meer ? C.tekstJullie : C.tekstJe),
-    extra: e.extra || '', foto: e.foto || '', fotoTekst: e.fotoTekst || ''};
+    extra: e.extra || '', foto: e.foto || '', fotoTekst: e.fotoTekst || '', envelop: e.envelop || ('Voor ' + naam)};
 }
 function vul(){
   const d = lees();
-  $('addr').textContent = 'Voor ' + d.naam;
+  $('addr').textContent = d.envelop;
   $('aanhef').textContent = d.aanhef;
   $('tekst').textContent = d.tekst + (d.extra ? ' ' + d.extra : '');
   $('groet').textContent = C.groet;
