@@ -233,14 +233,14 @@ function lees(){
   return {slug, naam, meer,
     aanhef: (e.aanhef || C.aanhef) + ' ' + naam + ',',
     tekst: e.tekst || (meer ? C.tekstJullie : C.tekstJe),
-    extra: e.extra || '', foto: e.foto || '', fotoTekst: e.fotoTekst || '', envelop: e.envelop || ('Voor ' + naam)};
+    extra: e.extra || '', foto: e.foto || '', fotoTekst: e.fotoTekst || '', envelop: e.envelop || ('Voor ' + naam), groet: e.groet || C.groet};
 }
 function vul(){
   const d = lees();
   $('addr').textContent = d.envelop;
   $('aanhef').textContent = d.aanhef;
   $('tekst').textContent = d.tekst + (d.extra ? ' ' + d.extra : '');
-  $('groet').textContent = C.groet;
+  $('groet').textContent = d.groet;
   $('sig').textContent = C.afzender;
   if (C.liedLink){ $('liedLink').href = C.liedLink; $('liedTitel').textContent = C.liedTitel; $('liedLink').hidden = false; }
   if (C.merk){ $('merk').textContent = C.merk; $('merk').hidden = false; }

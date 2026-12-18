@@ -214,7 +214,7 @@ body{font:18px/1.55 'Cormorant Garamond',Georgia,serif;color:var(--ink);backgrou
 </section>
 
 <script>
-window.KAART = {"titel": "Een kerstkaart van Moments by Denise", "standaardNaam": "jou", "aanhef": "Lieve", "tekstJe": "Dankjewel voor je vertrouwen dit jaar. Wat was het fijn om jouw mooie momenten vast te mogen leggen! Ik wens je warme, gezellige feestdagen en een prachtig 2027 vol nieuwe momenten om nooit te vergeten.", "tekstJullie": "Dankjewel voor jullie vertrouwen dit jaar. Wat was het fijn om jullie mooie momenten vast te mogen leggen! Ik wens jullie warme, gezellige feestdagen en een prachtig 2027 vol nieuwe momenten om nooit te vergeten.", "groet": "Liefs,", "afzender": "Denise", "merk": "MOMENTS BY DENISE", "liedje": "wewish", "lampkleuren": ["#ffd27a", "#fff1c4", "#f5b8bd", "#ffe19a"], "mensen": {"voorbeeld": {"naam": "Familie Voorbeeld", "meervoud": true, "foto": "fotos/voorbeeld.svg", "fotoTekst": "Herfst 2026"}}, "basis": "https://denise329.github.io/MomentsbyDenise---overzicht/kerst/klanten/", "mensenUrl": "mensen.json"};
+window.KAART = {"titel": "Een kerstkaart van Moments by Denise", "standaardNaam": "jou", "aanhef": "Lieve", "tekstJe": "Dankjewel voor je vertrouwen dit jaar. Wat was het fijn om jouw mooie momenten vast te mogen leggen! Ik wens je warme, gezellige feestdagen en een prachtig 2027 vol nieuwe momenten om nooit te vergeten.", "tekstJullie": "Dankjewel voor jullie vertrouwen dit jaar. Wat was het fijn om jullie mooie momenten vast te mogen leggen! Ik wens jullie warme, gezellige feestdagen en een prachtig 2027 vol nieuwe momenten om nooit te vergeten.", "groet": "Liefs,", "afzender": "Denise", "merk": "MOMENTS BY DENISE", "liedje": "wewish", "lampkleuren": ["#ffd27a", "#fff1c4", "#f5b8bd", "#ffe19a"], "mensen": {"voorbeeld": {"naam": "Familie Voorbeeld", "meervoud": true, "foto": "fotos/voorbeeld.svg", "fotoTekst": "Herfst 2026"}, "yvonne": {"naam": "Yvonne", "groet": "Groetjes,", "tekst": "Wat vond ik het leuk om jullie op de foto te mogen zetten als verrassing voor je ouders! Ik wens jullie allemaal hele fijne feestdagen en nog veel plezier op skivakantie. Geniet ervan!"}}, "basis": "https://denise329.github.io/MomentsbyDenise---overzicht/kerst/klanten/", "mensenUrl": "mensen.json"};
 </script>
 <script>
 {
@@ -233,14 +233,14 @@ function lees(){
   return {slug, naam, meer,
     aanhef: (e.aanhef || C.aanhef) + ' ' + naam + ',',
     tekst: e.tekst || (meer ? C.tekstJullie : C.tekstJe),
-    extra: e.extra || '', foto: e.foto || '', fotoTekst: e.fotoTekst || '', envelop: e.envelop || ('Voor ' + naam)};
+    extra: e.extra || '', foto: e.foto || '', fotoTekst: e.fotoTekst || '', envelop: e.envelop || ('Voor ' + naam), groet: e.groet || C.groet};
 }
 function vul(){
   const d = lees();
   $('addr').textContent = d.envelop;
   $('aanhef').textContent = d.aanhef;
   $('tekst').textContent = d.tekst + (d.extra ? ' ' + d.extra : '');
-  $('groet').textContent = C.groet;
+  $('groet').textContent = d.groet;
   $('sig').textContent = C.afzender;
   if (C.liedLink){ $('liedLink').href = C.liedLink; $('liedTitel').textContent = C.liedTitel; $('liedLink').hidden = false; }
   if (C.merk){ $('merk').textContent = C.merk; $('merk').hidden = false; }
