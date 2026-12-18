@@ -238,6 +238,7 @@ function lees(){
 function vul(){
   const d = lees();
   $('addr').textContent = d.envelop;
+  $('addr').style.fontSize = d.envelop.length > 26 ? 'clamp(1.35rem,5.6vw,1.85rem)' : '';
   $('aanhef').textContent = d.aanhef;
   $('tekst').textContent = d.tekst + (d.extra ? ' ' + d.extra : '');
   $('groet').textContent = d.groet;
