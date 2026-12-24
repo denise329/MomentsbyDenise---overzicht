@@ -20,5 +20,10 @@
   "naam": "Geer, Jack, Jaap en Eva",
   "meervoud": true,
   "tekst": "Ik wil jullie hele fijne feestdagen en een gelukkig en gezond 2027 wensen!"
+ },
+ "joop": {
+  "naam": "Joop",
+  "meervoud": false,
+  "tekst": "Ik wil je hele fijne feestdagen en een gelukkig en gezond 2027 wensen!"
  }
 }
