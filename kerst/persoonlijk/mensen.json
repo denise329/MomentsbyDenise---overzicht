@@ -30,5 +30,17 @@
   "naam": "Sonia",
   "meervoud": false,
   "tekst": "Ik wens je hele fijne feestdagen en een liefdevol 2027. Ik denk aan je en hoop zo dat je snel beter wordt, zodat je volgend jaar gezond en wel kerst kunt vieren. Heel veel sterkte en een dikke knuffel!"
+ },
+ "vriendinnen": {
+  "naam": "vriendinnen",
+  "envelop": "Voor mijn lieve vriendinnen",
+  "meervoud": true,
+  "tekst": "Wat ben ik blij met jullie! Bedankt voor alle gezelligheid, de lach en de steun dit jaar. Ik wens jullie hele fijne feestdagen en een gezond, gelukkig en liefdevol 2027. Op nog veel mooie momenten samen!"
+ },
+ "vriendin": {
+  "naam": "vriendin",
+  "envelop": "Voor mijn lieve vriendin",
+  "meervoud": false,
+  "tekst": "Wat ben ik blij met jou! Bedankt voor alle gezelligheid, de lach en de steun dit jaar. Ik wens je hele fijne feestdagen en een gezond, gelukkig en liefdevol 2027. Op nog veel mooie momenten samen!"
  }
 }
